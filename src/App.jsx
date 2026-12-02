@@ -61,34 +61,45 @@ const stories = [
 ]
 
 const archive = [
-  '/Images/Archive/274056339_2997416303922233_7582249236786053186_n.jpeg',
-  '/Images/Archive/29514_112549345452505_2308406_n.jpeg',
-  '/Images/Archive/Onset_culaocham.jpg',
-  '/Images/Archive/44528254_2684287341612013_5180671027964805120_n.jpeg',
-  '/Images/Archive/5511bbca4de919f0d685d721a9c34c84.JPG',
-  '/Images/Archive/5713310c1f628273d8b7bc52b6fce612.JPEG',
-  '/Images/Archive/DUG_5884 copy.jpeg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05677.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05689.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05690.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05756.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05772.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05778.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05783.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05789.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05791.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05792.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05799.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05802.jpg',
-  '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05808.jpg',
-  '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06389.jpg',
-  '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06400.jpg',
-  '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06405.jpg',
-  '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06426.jpg',
-  '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06432.jpg',
-  '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06435.jpg',
-  '/Images/Archive/c2d0e749-f488-4909-b804-cea2cbf6a09a.jpeg',
-  '/Images/Archive/poster 2 DIEM BAO tiếng anh 2.jpeg',
+  { image: '/Images/Archive/274056339_2997416303922233_7582249236786053186_n.jpeg', project: 'MUỘN', type: 'image' },
+  { image: '/Images/Archive/29514_112549345452505_2308406_n.jpeg', project: 'MUỘN', type: 'image' },
+  { image: '/Images/Archive/Onset_culaocham.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/44528254_2684287341612013_5180671027964805120_n.jpeg', project: 'MUỘN', type: 'image' },
+  { image: '/Images/Archive/5511bbca4de919f0d685d721a9c34c84.JPG', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/5713310c1f628273d8b7bc52b6fce612.JPEG', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/DUG_5884 copy.jpeg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05677.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05689.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05690.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05756.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05772.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05778.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05783.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05789.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05791.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05792.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05799.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05802.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05808.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06389.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06400.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06405.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06426.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06432.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06435.jpg', project: 'ĐƯỜNG CAO TỐC', type: 'image' },
+  { image: '/Images/Archive/c2d0e749-f488-4909-b804-cea2cbf6a09a.jpeg', project: 'ĐIỀM BÁO', type: 'image' },
+  { image: '/Images/Archive/poster 2 DIEM BAO tiếng anh 2.jpeg', project: 'ĐIỀM BÁO', type: 'image' },
+  { image: '/Images/Archive/poster tiếng việt 2.jpeg', project: 'ĐIỀM BÁO', type: 'image' },
+  { image: '/Images/Archive/And Action Asia .jpg', project: 'MUỘN', type: 'image' },
+  { image: '/Images/Archive/And Action Asia 2.jpg', project: 'MUỘN', type: 'image' },
+  { image: '/Images/Archive/And Action Asia 3.jpg', project: 'MUỘN', type: 'image' },
+  { image: '/Images/Archive/OMEN BISFF selection.jpg', project: 'ĐIỀM BÁO', type: 'image' },
+  { image: '/Images/Archive/SGIFF 2018.jpg', project: 'MUỘN', type: 'image' },
+  { image: '/Images/Archive/Short Film Incubator 2026.jpg', project: 'A VISA PHOTO', type: 'image' },
+  { image: '/Images/Archive/Short Film Incubator 2026_1.JPG', project: 'A VISA PHOTO', type: 'image' },
+  { image: '/Images/Archive/Short Shorts Interview.mp4', poster: '/Images/Archive/OMEN BISFF selection.jpg', project: 'ĐIỀM BÁO', type: 'video' },
+  { image: '/Images/Archive/Vita short 2025.JPG', project: 'ĐIỀM BÁO', type: 'image' },
+  { image: '/Images/Archive/We’re thrilled to introduce the five filmmakers selected for this year’s Objectifs x Momo Film C.jpg', project: 'A VISA PHOTO', type: 'image' },
 ]
 
 const landingArchiveSlides = archive.slice(-5)
@@ -199,25 +210,46 @@ function FilmDetailPage() {
 }
 
 function ArchiveGallery({ items = archive, compact = false, onSelect }) {
-  return (
-    <div className={`archive-list ${compact ? 'archive-list-compact' : 'page-archive-list'}`}>
-      {items.map((item, index) => {
-        const image = typeof item === 'string' ? item : item.image
-        const title = typeof item === 'string' ? `Gallery image ${index + 1}` : item.title
+  const [filter, setFilter] = useState('All')
+  const filteredItems = items.filter((item) => filter === 'All' || item.type === filter.toLowerCase().replace(/s$/, ''))
 
-        return (
+  return (
+    <>
+      {!compact && (
+        <div className="archive-filters" role="group" aria-label="Lọc Gallery">
+          {['All', 'Images', 'Video'].map((option) => (
+            <button
+              type="button"
+              key={option}
+              className={filter === option ? 'active' : ''}
+              aria-pressed={filter === option}
+              onClick={() => setFilter(option)}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={`archive-list ${compact ? 'archive-list-compact' : 'page-archive-list'}`}>
+        {filteredItems.map((item) => (
           <button
             type="button"
             className={`archive-item ${compact ? 'archive-item-compact' : ''}`}
-            key={`${title}-${index}`}
-            onClick={() => onSelect?.({ title, image })}
-            aria-label={`Xem ảnh ${title}`}
+            key={item.image}
+            onClick={() => onSelect?.(item)}
+            aria-label={`Xem ${item.type === 'video' ? 'video' : 'ảnh'} ${item.project}`}
           >
-            <img className="archive-thumb" src={image} alt={title} />
+            <span className="archive-thumb-wrap">
+              <img className="archive-thumb" src={item.poster || item.image} alt="" />
+              <span className="archive-item-labels" aria-hidden="true">
+                <span>{item.project}</span>
+                {item.type === 'video' && <span>VIDEO</span>}
+              </span>
+            </span>
           </button>
-        )
-      })}
-    </div>
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -388,15 +420,21 @@ function ArchiveCarousel({ images, onOpen }) {
 
   return (
     <div className="landing-archive-carousel" ref={trackRef}>
-      {images.map((image, index) => (
+      {images.map((item, index) => (
         <button
           type="button"
           className="landing-archive-item"
-          key={`${image}-${index}`}
-          onClick={() => onOpen({ title: `Archive ${index + 1}`, image })}
-          aria-label={`Xem ảnh gallery ${index + 1} lớn hơn`}
+          key={`${item.image}-${index}`}
+          onClick={() => onOpen(item)}
+          aria-label={`Xem ${item.type === 'video' ? 'video' : 'ảnh'} ${item.project} lớn hơn`}
         >
-          <img src={image} alt={`Gallery ${index + 1}`} />
+          <span className="archive-thumb-wrap">
+            <img src={item.poster || item.image} alt="" />
+            <span className="archive-item-labels" aria-hidden="true">
+              <span>{item.project}</span>
+              {item.type === 'video' && <span>VIDEO</span>}
+            </span>
+          </span>
         </button>
       ))}
     </div>
@@ -589,6 +627,17 @@ function App() {
   const isDetailPage = location.pathname.startsWith('/films/') || ['/stories', '/practice', '/archive'].includes(location.pathname)
 
   useEffect(() => {
+    if (!selectedArchiveImage) return
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setSelectedArchiveImage(null)
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [selectedArchiveImage])
+
+  useEffect(() => {
     if (location.pathname !== '/about') {
       setAboutPhase('top')
       return
@@ -679,17 +728,24 @@ function App() {
       </Routes>
 
       {selectedArchiveImage && (
-        <div className="archive-lightbox" onClick={() => setSelectedArchiveImage(null)} role="dialog" aria-modal="true">
+        <div className="archive-lightbox" onClick={() => setSelectedArchiveImage(null)} role="dialog" aria-modal="true" aria-label={`${selectedArchiveImage.project} ${selectedArchiveImage.type}`}>
           <div className="archive-lightbox-panel" onClick={(event) => event.stopPropagation()}>
             <button
               type="button"
               className="archive-lightbox-close"
               onClick={() => setSelectedArchiveImage(null)}
-              aria-label="Đóng ảnh"
+              aria-label="Đóng Gallery"
             >
               ×
             </button>
-            <img src={selectedArchiveImage.image} alt={selectedArchiveImage.title} />
+            {selectedArchiveImage.type === 'video' ? (
+              <video controls playsInline preload="metadata">
+                <source src={selectedArchiveImage.image} type="video/mp4" />
+                Trình duyệt của bạn không hỗ trợ phát video.
+              </video>
+            ) : (
+              <img src={selectedArchiveImage.image} alt={selectedArchiveImage.project} />
+            )}
           </div>
         </div>
       )}
