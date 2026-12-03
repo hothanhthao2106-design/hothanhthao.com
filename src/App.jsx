@@ -263,7 +263,7 @@ function ArchiveGallery({ items = archive, compact = false, onSelect }) {
             type="button"
             className={`archive-item ${compact ? 'archive-item-compact' : ''}`}
             key={item.image}
-            onClick={() => onSelect?.(item)}
+            onClick={() => onSelect?.(item, filteredItems)}
             aria-label={`Xem ${item.type === 'video' ? 'video' : 'ảnh'} ${item.project}`}
           >
             <span className="archive-thumb-wrap">
@@ -392,96 +392,136 @@ function FilmCrossfade({ film, className = '' }) {
   )
 }
 
-function PracticeCrossfade({ images, slot }) {
-  const [activeIndex, setActiveIndex] = useState(slot)
-  const [previousIndex, setPreviousIndex] = useState(slot)
+function CarouselControls({ label, onPrevious, onNext }) {
+  return (
+    <div className="carousel-controls" aria-label={label}>
+      <button type="button" onClick={onPrevious} aria-label="Ảnh trước">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <button type="button" onClick={onNext} aria-label="Ảnh tiếp theo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </div>
+  )
+}
 
-  useEffect(() => {
-    if (images.length < 2) return
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => {
-        setPreviousIndex(current)
-        return (current + 1) % images.length
-      })
-    }, 3600 + slot * 600)
-    return () => window.clearInterval(timer)
-  }, [images.length, slot])
-
+function PracticeCrossfade({ images, slot, activeIndex, onOpen }) {
+  const imageIndex = (activeIndex + slot) % images.length
+  const image = images[imageIndex]
   return (
     <figure className="practice-card">
       <div className="practice-crossfade">
-        {previousIndex !== activeIndex && (
+        <button
+          type="button"
+          className="practice-preview-image-button"
+          onClick={() => onOpen?.({ image, project: 'PRACTICE', type: 'image' })}
+          aria-label={`Xem ảnh ${getImageFileName(image)} lớn hơn`}
+        >
           <img
-            key={`practice-out-${previousIndex}-${slot}`}
-            className="practice-crossfade-image practice-crossfade-outgoing"
-            src={images[previousIndex]}
-            alt=""
-            aria-hidden="true"
+            key={image}
+            className="practice-crossfade-image practice-crossfade-active"
+            src={image}
+            alt={getImageFileName(image)}
           />
-        )}
-        <img
-          key={`practice-in-${activeIndex}-${slot}`}
-          className="practice-crossfade-image practice-crossfade-active"
-          src={images[activeIndex]}
-          alt={getImageFileName(images[activeIndex])}
-        />
+        </button>
       </div>
-      <figcaption className="practice-image-name">{getImageFileName(images[activeIndex])}</figcaption>
+      <figcaption className="practice-image-name">{getImageFileName(image)}</figcaption>
     </figure>
+  )
+}
+
+function PracticePreview({ images, onOpen }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const touchStartX = useRef(null)
+  const changeImage = (direction) => {
+    setActiveIndex((current) => (current + direction + images.length) % images.length)
+  }
+
+  return (
+    <>
+      <div
+        className="practice-grid"
+        onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null }}
+        onTouchEnd={(event) => {
+          if (touchStartX.current === null) return
+          const delta = event.changedTouches[0].clientX - touchStartX.current
+          if (Math.abs(delta) > 40) changeImage(delta < 0 ? 1 : -1)
+          touchStartX.current = null
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault()
+            changeImage(event.key === 'ArrowRight' ? 1 : -1)
+          }
+        }}
+        tabIndex={0}
+        aria-label="Practice image preview. Use arrow keys or swipe to browse."
+      >
+        {[0, 1, 2, 3].map((slot) => (
+          <PracticeCrossfade key={slot} images={images} slot={slot} activeIndex={activeIndex} onOpen={onOpen} />
+        ))}
+      </div>
+      <CarouselControls
+        label="Practice image controls"
+        onPrevious={() => changeImage(-1)}
+        onNext={() => changeImage(1)}
+      />
+    </>
   )
 }
 
 function ArchiveCarousel({ images, onOpen }) {
   const trackRef = useRef(null)
 
-  useEffect(() => {
+  const scroll = (direction) => {
     const track = trackRef.current
-    if (!track) return
-
-    const timer = window.setInterval(() => {
-      const card = track.querySelector('.landing-archive-item')
-      if (!card) return
-      const gap = 10
-      const nextLeft = track.scrollLeft + card.getBoundingClientRect().width + gap
-      const maxLeft = track.scrollWidth - track.clientWidth
-
-      if (nextLeft > maxLeft + 2) {
-        track.scrollTo({ left: 0, behavior: 'smooth' })
-      } else {
-        track.scrollBy({ left: card.getBoundingClientRect().width + gap, behavior: 'smooth' })
-      }
-    }, 4200)
-
-    return () => window.clearInterval(timer)
-  }, [])
+    const card = track?.querySelector('.landing-archive-item')
+    if (!track || !card) return
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
+    const step = card.getBoundingClientRect().width + gap
+    const maxLeft = track.scrollWidth - track.clientWidth
+    const atStart = track.scrollLeft <= 2
+    const atEnd = track.scrollLeft >= maxLeft - 2
+    const nextLeft = direction > 0
+      ? (atEnd ? 0 : Math.min(track.scrollLeft + step, maxLeft))
+      : (atStart ? maxLeft : Math.max(track.scrollLeft - step, 0))
+    track.scrollTo({ left: nextLeft, behavior: 'smooth' })
+  }
 
   return (
-    <div className="landing-archive-carousel" ref={trackRef}>
-      {images.map((item, index) => (
-        <button
-          type="button"
-          className="landing-archive-item"
-          key={`${item.image}-${index}`}
-          onClick={() => onOpen(item)}
-          aria-label={`Xem ${item.type === 'video' ? 'video' : 'ảnh'} ${item.project} lớn hơn`}
-        >
-          <span className="archive-thumb-wrap">
-            <img src={item.poster || item.image} alt="" />
-            {item.type === 'video' && (
-              <span className="archive-play-indicator" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M8 5.5v13l10-6.5z" />
-                </svg>
+    <>
+      <div className="landing-archive-carousel" ref={trackRef}>
+        {images.map((item, index) => (
+          <button
+            type="button"
+            className="landing-archive-item"
+            key={`${item.image}-${index}`}
+            onClick={() => onOpen(item)}
+            aria-label={`Xem ${item.type === 'video' ? 'video' : 'ảnh'} ${item.project} lớn hơn`}
+          >
+            <span className="archive-thumb-wrap">
+              <img src={item.poster || item.image} alt="" />
+              {item.type === 'video' && (
+                <span className="archive-play-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 5.5v13l10-6.5z" />
+                  </svg>
+                </span>
+              )}
+              <span className="archive-item-labels" aria-hidden="true">
+                <span>{item.project}</span>
+                {item.type === 'video' && <span>VIDEO</span>}
               </span>
-            )}
-            <span className="archive-item-labels" aria-hidden="true">
-              <span>{item.project}</span>
-              {item.type === 'video' && <span>VIDEO</span>}
             </span>
-          </span>
-        </button>
-      ))}
-    </div>
+          </button>
+        ))}
+      </div>
+      <CarouselControls
+        label="Gallery image controls"
+        onPrevious={() => scroll(-1)}
+        onNext={() => scroll(1)}
+      />
+    </>
   )
 }
 
@@ -533,19 +573,13 @@ function HomePage({ onOpenArchiveImage }) {
           </div>
 
           <div id="practice">
-            <h2>Practice</h2>
-            <div className="practice-grid">
-              {[0, 1, 2, 3].map((slot) => (
-                <PracticeCrossfade key={slot} images={practiceImages} slot={slot} />
-              ))}
-            </div>
-            <Link className="more" to="/practice">Xem tất cả →</Link>
+            <h2><Link to="/practice">Practice</Link></h2>
+            <PracticePreview images={practiceImages} onOpen={onOpenArchiveImage} />
           </div>
 
           <div id="archive">
-            <h2>Gallery</h2>
+            <h2><Link to="/archive">Gallery</Link></h2>
             <ArchiveCarousel images={landingArchiveSlides} onOpen={onOpenArchiveImage} />
-            <Link className="more" to="/archive">Xem tất cả →</Link>
           </div>
         </section>
 
@@ -609,16 +643,25 @@ function StoriesPage() {
   )
 }
 
-function PracticePage() {
+function PracticePage({ onOpenPracticeImage }) {
+  const practiceItems = practiceImages.map((image) => ({ image, project: 'PRACTICE', type: 'image' }))
+
   return (
     <main className="page-shell">
       <section className="page-section">
         <h2>Practice</h2>
         <div className="practice-grid page-practice-grid">
-          {practiceImages.map((image) => (
-            <figure className="practice-card" key={image}>
-              <img src={image} alt={getImageFileName(image)} />
-              <figcaption className="practice-image-name">{getImageFileName(image)}</figcaption>
+          {practiceItems.map((item) => (
+            <figure className="practice-card" key={item.image}>
+              <button
+                type="button"
+                className="practice-page-image-button"
+                onClick={() => onOpenPracticeImage(item, practiceItems)}
+                aria-label={`Xem ảnh ${getImageFileName(item.image)} lớn hơn`}
+              >
+                <img src={item.image} alt={getImageFileName(item.image)} />
+              </button>
+              <figcaption className="practice-image-name">{getImageFileName(item.image)}</figcaption>
             </figure>
           ))}
         </div>
@@ -669,11 +712,28 @@ function SupportPage() {
 function App() {
   const location = useLocation()
   const [selectedArchiveImage, setSelectedArchiveImage] = useState(null)
+  const [lightboxItems, setLightboxItems] = useState(null)
   const [videoMuted, setVideoMuted] = useState(false)
   const videoRef = useRef(null)
   const [activeSection, setActiveSection] = useState('about')
   const [aboutPhase, setAboutPhase] = useState('top')
   const isDetailPage = location.pathname.startsWith('/films/') || ['/stories', '/practice', '/archive'].includes(location.pathname)
+
+  const openArchiveImage = (item, items = null) => {
+    setSelectedArchiveImage(item)
+    setLightboxItems(items)
+  }
+  const closeArchiveImage = () => {
+    setSelectedArchiveImage(null)
+    setLightboxItems(null)
+  }
+  const changeLightboxImage = (direction) => {
+    if (!selectedArchiveImage || !lightboxItems?.length) return
+    const currentIndex = lightboxItems.findIndex((item) => item.image === selectedArchiveImage.image)
+    if (currentIndex < 0) return
+    const nextIndex = (currentIndex + direction + lightboxItems.length) % lightboxItems.length
+    setSelectedArchiveImage(lightboxItems[nextIndex])
+  }
 
   useEffect(() => {
     if (location.hash) return
@@ -687,13 +747,15 @@ function App() {
   useEffect(() => {
     if (!selectedArchiveImage) return
 
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setSelectedArchiveImage(null)
+    const handleLightboxKeys = (event) => {
+      if (event.key === 'Escape') closeArchiveImage()
+      if (event.key === 'ArrowLeft') changeLightboxImage(-1)
+      if (event.key === 'ArrowRight') changeLightboxImage(1)
     }
 
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [selectedArchiveImage])
+    window.addEventListener('keydown', handleLightboxKeys)
+    return () => window.removeEventListener('keydown', handleLightboxKeys)
+  }, [selectedArchiveImage, lightboxItems])
 
   useEffect(() => {
     if (location.pathname !== '/about') {
@@ -776,26 +838,46 @@ function App() {
       />
       <Navigation activeSection={activeSection} aboutPhase={aboutPhase} />
       <Routes>
-        <Route path="/" element={<HomePage onOpenArchiveImage={setSelectedArchiveImage} />} />
+        <Route path="/" element={<HomePage onOpenArchiveImage={openArchiveImage} />} />
         <Route path="/about" element={<AboutPage coverMode={aboutPhase !== 'support'} />} />
         <Route path="/films/:filmSlug" element={<FilmDetailPage />} />
         <Route path="/stories" element={<StoriesPage />} />
-        <Route path="/practice" element={<PracticePage />} />
-        <Route path="/archive" element={<ArchivePage onOpenArchiveImage={setSelectedArchiveImage} />} />
+        <Route path="/practice" element={<PracticePage onOpenPracticeImage={openArchiveImage} />} />
+        <Route path="/archive" element={<ArchivePage onOpenArchiveImage={openArchiveImage} />} />
         <Route path="/support" element={<SupportPage />} />
       </Routes>
 
       {selectedArchiveImage && (
-        <div className="archive-lightbox" onClick={() => setSelectedArchiveImage(null)} role="dialog" aria-modal="true" aria-label={`${selectedArchiveImage.project} ${selectedArchiveImage.type}`}>
+        <div className="archive-lightbox" onClick={closeArchiveImage} role="dialog" aria-modal="true" aria-label={`${selectedArchiveImage.project} ${selectedArchiveImage.type}`}>
           <div className="archive-lightbox-panel" onClick={(event) => event.stopPropagation()}>
             <button
               type="button"
               className="archive-lightbox-close"
-              onClick={() => setSelectedArchiveImage(null)}
+              onClick={closeArchiveImage}
               aria-label="Đóng Gallery"
             >
               ×
             </button>
+            {lightboxItems?.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="archive-lightbox-nav archive-lightbox-previous"
+                  onClick={() => changeLightboxImage(-1)}
+                  aria-label="Ảnh trước"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+                </button>
+                <button
+                  type="button"
+                  className="archive-lightbox-nav archive-lightbox-next"
+                  onClick={() => changeLightboxImage(1)}
+                  aria-label="Ảnh tiếp theo"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+              </>
+            )}
             {selectedArchiveImage.type === 'video' ? (
               <>
                 <button
@@ -822,6 +904,7 @@ function App() {
                   </svg>
                 </button>
                 <video
+                  key={selectedArchiveImage.image}
                   ref={videoRef}
                   autoPlay
                   controls
