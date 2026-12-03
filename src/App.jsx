@@ -64,9 +64,9 @@ const archive = [
   { image: '/Images/Archive/Images/A VISA PHOTO/Short Film Incubator 2026.jpg', project: 'A VISA PHOTO', type: 'image' },
   { image: '/Images/Archive/Images/A VISA PHOTO/Short Film Incubator 2026_1.JPG', project: 'A VISA PHOTO', type: 'image' },
   { image: '/Images/Archive/Images/A VISA PHOTO/We’re thrilled to introduce the five filmmakers selected for this year’s Objectifs x Momo Film C.jpg', project: 'A VISA PHOTO', type: 'image' },
-  { image: '/Images/Archive/Images/EPHEMERA/Búp Sen Vàng 2017.jpeg', project: 'EPHEMERA', type: 'image' },
+  { image: '/Images/Archive/Images/EPHEMERA/Bup Sen Vang 2017.jpeg', project: 'EPHEMERA', type: 'image' },
   { image: '/Images/Archive/Images/EPHEMERA/Ephemera Editing .jpeg', project: 'EPHEMERA', type: 'image' },
-  { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/Cánh Diều Vàng 2020.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
+  { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/Canh Dieu Vang 2020.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 2.jpeg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 3.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 5.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
@@ -116,9 +116,9 @@ const archive = [
 ]
 
 const landingArchiveSlides = [
+  '/Images/Archive/Images/OMEN/SSFF 2026 press.JPG',
   '/Images/Archive/Images/A VISA PHOTO/Short Film Incubator 2026.jpg',
   '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05677.jpg',
-  '/Images/Archive/Images/OMEN/SSFF 2026 Ceremony.jpg',
   '/Images/Archive/Images/EPHEMERA/Ephemera Editing .jpeg',
   '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT post.jpg',
 ].map((image) => archive.find((item) => item.image === image))
@@ -132,7 +132,7 @@ const practiceImages = [
   '/Images/Practice/Ghost house 2.jpg',
   '/Images/Practice/Highway.jpg',
   '/Images/Practice/Kingdom of Distric 5.jpg',
-  '/Images/Practice/Noon at Truong Trinh.jpg',
+  '/Images/Practice/Noon at Truong Chinh.jpg',
   '/Images/Practice/Pho in Nguyen Cu Trinh .jpg',
   '/Images/Practice/Vang lua 2.jpg',
   '/Images/Practice/Vang lua.jpg',
