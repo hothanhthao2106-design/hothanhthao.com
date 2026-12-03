@@ -139,7 +139,7 @@ const practiceImages = [
   '/Images/Practice/Pho in Nguyen Cu Trinh .jpg',
   '/Images/Practice/Vang lua 2.jpg',
   '/Images/Practice/Vang lua.jpg',
-  '/Images/Practice/Vang lưa 3.jpg',
+  '/Images/Practice/Vang lua 3.jpg',
 ]
 
 function getImageFileName(image) {
