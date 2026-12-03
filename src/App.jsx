@@ -65,14 +65,14 @@ const archive = [
   { image: '/Images/Archive/Images/A VISA PHOTO/Short Film Incubator 2026_1.JPG', project: 'A VISA PHOTO', type: 'image' },
   { image: '/Images/Archive/Images/A VISA PHOTO/We’re thrilled to introduce the five filmmakers selected for this year’s Objectifs x Momo Film C.jpg', project: 'A VISA PHOTO', type: 'image' },
   { image: '/Images/Archive/Images/EPHEMERA/Búp Sen Vàng 2017.jpeg', project: 'EPHEMERA', type: 'image' },
-  { image: '/Images/Archive/Images/EPHEMERA/SGIFF 2018.jpg', project: 'EPHEMERA', type: 'image' },
+  { image: '/Images/Archive/Images/EPHEMERA/Ephemera Editing .jpeg', project: 'EPHEMERA', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/Cánh Diều Vàng 2020.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 2.jpeg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 3.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
-  { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 4.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 5.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 6.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts.jpeg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
+  { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT post.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05677.jpg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05689.jpg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05690.jpg', project: 'OMEN', type: 'image' },
@@ -115,7 +115,14 @@ const archive = [
   { image: '/Images/Archive/Video/Vita short 2025 interview.MP4', poster: '/Images/Archive/Video/Thumbnails/Vita short 2025 interview.MP4.png', project: 'OMEN', type: 'video' },
 ]
 
-const landingArchiveSlides = archive.slice(-5)
+const landingArchiveSlides = [
+  '/Images/Archive/Images/A VISA PHOTO/Short Film Incubator 2026.jpg',
+  '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05677.jpg',
+  '/Images/Archive/Images/OMEN/SSFF 2026 Ceremony.jpg',
+  '/Images/Archive/Images/EPHEMERA/Ephemera Editing .jpeg',
+  '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT post.jpg',
+].map((image) => archive.find((item) => item.image === image))
+  .filter((item) => item)
 
 const practiceImages = [
   '/Images/Practice/A karaoke.jpeg',
@@ -133,7 +140,7 @@ const practiceImages = [
 ]
 
 function getImageFileName(image) {
-  return image.slice(image.lastIndexOf('/') + 1)
+  return image.slice(image.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '').trim()
 }
 
 function Navigation({ activeSection = 'about', aboutPhase = 'top' }) {
@@ -537,7 +544,7 @@ function HomePage({ onOpenArchiveImage }) {
 
           <div id="archive">
             <h2>Gallery</h2>
-            <ArchiveCarousel images={archive} onOpen={onOpenArchiveImage} />
+            <ArchiveCarousel images={landingArchiveSlides} onOpen={onOpenArchiveImage} />
             <Link className="more" to="/archive">Xem tất cả →</Link>
           </div>
         </section>
