@@ -633,9 +633,15 @@ function SupportPage() {
 function App() {
   const location = useLocation()
   const [selectedArchiveImage, setSelectedArchiveImage] = useState(null)
+  const [videoMuted, setVideoMuted] = useState(false)
+  const videoRef = useRef(null)
   const [activeSection, setActiveSection] = useState('about')
   const [aboutPhase, setAboutPhase] = useState('top')
   const isDetailPage = location.pathname.startsWith('/films/') || ['/stories', '/practice', '/archive'].includes(location.pathname)
+
+  useEffect(() => {
+    setVideoMuted(false)
+  }, [selectedArchiveImage?.image])
 
   useEffect(() => {
     if (!selectedArchiveImage) return
@@ -750,10 +756,42 @@ function App() {
               ×
             </button>
             {selectedArchiveImage.type === 'video' ? (
-              <video controls playsInline preload="metadata">
+              <>
+                <button
+                  type="button"
+                  className="archive-lightbox-audio"
+                  onClick={() => {
+                    if (!videoRef.current) return
+                    videoRef.current.muted = !videoRef.current.muted
+                    setVideoMuted(videoRef.current.muted)
+                  }}
+                  aria-label={videoMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}
+                  title={videoMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                    {videoMuted ? (
+                      <path d="m16 9 5 6m0-6-5 6" />
+                    ) : (
+                      <>
+                        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                        <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+                      </>
+                    )}
+                  </svg>
+                </button>
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onVolumeChange={() => setVideoMuted(videoRef.current?.muted ?? false)}
+                >
                 <source src={selectedArchiveImage.image} type="video/mp4" />
                 Trình duyệt của bạn không hỗ trợ phát video.
-              </video>
+                </video>
+              </>
             ) : (
               <img src={selectedArchiveImage.image} alt={selectedArchiveImage.project} />
             )}
