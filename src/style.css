@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baskervville:wght@400;500;700&family=Epilogue:wght@400;500;600;700&family=Noto+Serif:wght@400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap');
 
 :root {
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Baskervville", "Noto Serif", Georgia, serif;
   color: #111111;
   background: #f7f7f5;
   line-height: 1.45;
@@ -30,8 +30,8 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; object-fit: contain; }
 
 h1, h2, p { margin-top: 0; }
-h1, h2 {
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Epilogue", "Helvetica Neue", Arial, sans-serif;
   font-weight: 500;
   letter-spacing: -0.035em;
 }
@@ -104,7 +104,7 @@ h1, h2 {
   align-items: flex-start;
   justify-content: center;
   text-align: left;
-  font: 600 24px "Inter", "Helvetica Neue", Arial, sans-serif;
+  font: 600 24px "Epilogue", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.04em;
 }
 
@@ -131,8 +131,8 @@ h1, h2 {
   margin-top: 3px;
   font-size: 14px;
   font-weight: 400;
+  font-style: normal;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .hero:not(.hero-detail) .hero-name em {
   color: #F3F0E9;
@@ -159,7 +159,7 @@ nav {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   overflow: visible;
-  font: 500 16px "Cormorant Garamond", Georgia, serif;
+  font: 500 14px "Epilogue", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 0.01em;
 }
 
@@ -263,7 +263,7 @@ nav a.active::after {
 }
 .tagline {
   margin: 0 0 12px;
-  font: 500 clamp(30px, 3.2vw, 48px) / 1.02 "Cormorant Garamond", Georgia, serif;
+  font: 500 clamp(30px, 3.2vw, 48px) / 1.02 "Epilogue", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.02em;
   color: #F3F0E9;
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.82);
@@ -471,7 +471,7 @@ transition: color 420ms ease;
   align-self: center;
 }
 .film-featured .film-copy h2 {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Epilogue", "Helvetica Neue", Arial, sans-serif;
   font-size: clamp(34px, 3.6vw, 58px);
   font-weight: 500;
   line-height: 0.92;
@@ -530,7 +530,7 @@ transition: color 420ms ease;
 }
 .film-copy h2 {
   margin-bottom: 16px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Epilogue", "Helvetica Neue", Arial, sans-serif;
   font-size: clamp(34px, 3.6vw, 58px);
   font-weight: 500;
   line-height: 0.92;
@@ -607,6 +607,9 @@ transition: color 420ms ease;
   border-top: 1px solid #d7d7d2;
   padding: 32px 4vw 48px;
 }
+.media-page-shell {
+  padding-right: clamp(150px, 12vw, 170px);
+}
 
 .page-section {
   max-width: 1100px;
@@ -615,6 +618,7 @@ transition: color 420ms ease;
 .page-section > h2 {
   margin-bottom: 28px;
   color: #242321;
+  font-family: "Epilogue", "Helvetica Neue", Arial, sans-serif;
   font-size: 28px;
 }
 .stories-page {
@@ -747,7 +751,7 @@ transition: color 420ms ease;
 .film-detail-copy h2,
 .page-card h3 {
   margin-bottom: 12px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Epilogue", "Helvetica Neue", Arial, sans-serif;
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.025em;
@@ -844,7 +848,7 @@ border-top: 1px solid #d7d7d2;
   padding: 7px 0;
   border-bottom: 1px solid #d9d4c8;
   color: #242320;
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Baskervville", "Noto Serif", Georgia, serif;
   font-size: 13.5px;
   line-height: 1.6;
   transition: color 300ms ease, opacity 300ms ease;
@@ -1430,7 +1434,7 @@ footer .footer-instagram:hover {
     border-radius: 0;
     overflow: visible;
     background: transparent;
-    font-size: 14px;
+    font-size: 12px;
   }
   nav a { min-height: 26px; }
   nav a {
@@ -1523,6 +1527,7 @@ footer .footer-instagram:hover {
     height: 150px;
   }
   main { padding-right: 96px; }
+  .media-page-shell { padding-right: 96px; }
   .stories-page {
     padding-right: 96px;
   }

@@ -162,8 +162,8 @@ function Navigation({ activeSection = 'about', aboutPhase = 'top' }) {
       <Link to="/films/mot-tam-hinh-thi-thuc" className={activeSection === 'upcoming' ? 'active' : ''}>Upcoming</Link>
       <Link to="/#films" className={activeSection === 'films' ? 'active' : ''}>Films</Link>
       <Link to="/#stories" className={activeSection === 'stories' ? 'active' : ''}>Miscellaneous</Link>
-      <Link to="/#practice" className={activeSection === 'practice' ? 'active' : ''}>Practice</Link>
-      <Link to="/#archive" className={activeSection === 'archive' ? 'active' : ''}>Gallery</Link>
+      <Link to="/practice" className={activeSection === 'practice' ? 'active' : ''}>Practice</Link>
+      <Link to="/archive" className={activeSection === 'archive' ? 'active' : ''}>Gallery</Link>
     </nav>
   )
 }
@@ -175,8 +175,8 @@ function SiteHeader({ isDetailPage = false, isAboutPage = false, aboutPhase = 't
       id="top"
     >
       <div className="hero-name">
-        <Link to="/">Hồ Thanh Thảo</Link>
-        <em>Filmmaker</em>
+        <Link to="/">hồ thanh thảo</Link>
+        <em>filmmaker</em>
       </div>
 
 
@@ -650,7 +650,7 @@ function PracticePage({ onOpenPracticeImage }) {
   const practiceItems = practiceImages.map((image) => ({ image, project: 'PRACTICE', type: 'image' }))
 
   return (
-    <main className="page-shell">
+    <main className="page-shell media-page-shell">
       <section className="page-section">
         <h2>Practice</h2>
         <div className="practice-grid page-practice-grid">
@@ -675,7 +675,7 @@ function PracticePage({ onOpenPracticeImage }) {
 
 function ArchivePage({ onOpenArchiveImage }) {
   return (
-    <main className="page-shell">
+    <main className="page-shell media-page-shell">
       <section className="page-section">
         <h2>Gallery</h2>
         <ArchiveGallery items={archive} onSelect={onOpenArchiveImage} />
