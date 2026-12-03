@@ -121,6 +121,9 @@ const landingArchiveSlides = [
   '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05677.jpg',
   '/Images/Archive/Images/EPHEMERA/Ephemera Editing .jpeg',
   '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT post.jpg',
+  '/Images/Archive/Images/OMEN/SSFF 2026 Ceremony.jpg',
+  '/Images/Archive/Images/OMEN/Vita short 2025.JPG',
+  '/Images/Archive/Video/Short film incubator 2026 interview.mp4',
 ].map((image) => archive.find((item) => item.image === image))
   .filter((item) => item)
 
@@ -392,9 +395,10 @@ function FilmCrossfade({ film, className = '' }) {
   )
 }
 
-function CarouselControls({ label, onPrevious, onNext }) {
+function CarouselControls({ label, onPrevious, onNext, moreTo }) {
   return (
     <div className="carousel-controls" aria-label={label}>
+      <Link className="carousel-more" to={moreTo}>Xem thêm →</Link>
       <button type="button" onClick={onPrevious} aria-label="Ảnh trước">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
       </button>
@@ -465,6 +469,7 @@ function PracticePreview({ images, onOpen }) {
         label="Practice image controls"
         onPrevious={() => changeImage(-1)}
         onNext={() => changeImage(1)}
+        moreTo="/practice"
       />
     </>
   )
@@ -475,16 +480,13 @@ function ArchiveCarousel({ images, onOpen }) {
 
   const scroll = (direction) => {
     const track = trackRef.current
-    const card = track?.querySelector('.landing-archive-item')
-    if (!track || !card) return
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
-    const step = card.getBoundingClientRect().width + gap
+    if (!track) return
     const maxLeft = track.scrollWidth - track.clientWidth
     const atStart = track.scrollLeft <= 2
     const atEnd = track.scrollLeft >= maxLeft - 2
     const nextLeft = direction > 0
-      ? (atEnd ? 0 : Math.min(track.scrollLeft + step, maxLeft))
-      : (atStart ? maxLeft : Math.max(track.scrollLeft - step, 0))
+      ? (atEnd ? 0 : Math.min(track.scrollLeft + track.clientWidth, maxLeft))
+      : (atStart ? maxLeft : Math.max(track.scrollLeft - track.clientWidth, 0))
     track.scrollTo({ left: nextLeft, behavior: 'smooth' })
   }
 
@@ -520,6 +522,7 @@ function ArchiveCarousel({ images, onOpen }) {
         label="Gallery image controls"
         onPrevious={() => scroll(-1)}
         onNext={() => scroll(1)}
+        moreTo="/archive"
       />
     </>
   )

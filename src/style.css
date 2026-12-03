@@ -1005,9 +1005,24 @@ border-top: 1px solid #d7d7d2;
 }
 .carousel-controls {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 6px;
   margin-top: 8px;
+}
+.carousel-more {
+  margin-right: auto;
+  color: #242321;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+.carousel-more:hover {
+  color: #cf2428;
+}
+.carousel-more:focus-visible {
+  outline: 1px solid #cf2428;
+  outline-offset: 3px;
 }
 .carousel-controls button {
   display: grid;
@@ -1048,7 +1063,7 @@ border-top: 1px solid #d7d7d2;
   background: transparent;
   cursor: pointer;
   overflow: hidden;
-  flex: 0 0 calc((100% - 20px) / 3);
+  flex: 0 0 calc((100% - 30px) / 4);
   scroll-snap-align: start;
 }
 .landing-archive-item img {
@@ -1060,8 +1075,8 @@ border-top: 1px solid #d7d7d2;
   background: #f1efe9;
 }
 .landing-archive-item .archive-thumb-wrap {
-  height: clamp(220px, 24vw, 340px);
-  aspect-ratio: auto;
+  height: auto;
+  aspect-ratio: 1;
 }
 .landing-archive-item:focus-visible {
   outline: 1px solid #cf2428;
@@ -1483,9 +1498,6 @@ footer .footer-instagram:hover {
   }
   .landing-archive-item {
     flex-basis: calc((100% - 8px) / 2);
-  }
-  .landing-archive-item img {
-    height: 220px;
   }
   .page-practice-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
