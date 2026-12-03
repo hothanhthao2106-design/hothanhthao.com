@@ -96,6 +96,8 @@ const archive = [
   { image: '/Images/Archive/Images/OMEN/OMEN bts.jpeg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/Omen SSFF selection.jpeg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/Omen bts_2.jpeg', project: 'OMEN', type: 'image' },
+  { image: '/Images/Archive/Images/OMEN/SSFF 2026 Ceremony.jpg', project: 'OMEN', type: 'image' },
+  { image: '/Images/Archive/Images/OMEN/SSFF 2026 press.JPG', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/SSFF 2026.jpg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/SSFF 2026_2.jpeg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/Vita short 2025.JPG', project: 'OMEN', type: 'image' },
@@ -108,24 +110,31 @@ const archive = [
   { image: '/Images/Archive/Images/And Action Asia 3.jpg', project: 'EPHEMERA', type: 'image' },
   { image: '/Images/Archive/Images/Onset_culaocham.jpg', project: 'ON SET', type: 'image' },
   { image: '/Images/Archive/Images/School Gate.jpeg', project: 'SCHOOL GATE', type: 'image' },
-  { image: '/Images/Archive/Video/Short film incubator 2026 interview.mp4', poster: '/Images/Archive/Images/A VISA PHOTO/Short Film Incubator 2026.jpg', project: 'A VISA PHOTO', type: 'video' },
-  { image: '/Images/Archive/Video/Short Shorts Interview.mp4', poster: '/Images/Archive/Images/OMEN/Omen SSFF selection.jpeg', project: 'OMEN', type: 'video' },
-  { image: '/Images/Archive/Video/Vita short 2025 interview.MP4', poster: '/Images/Archive/Images/OMEN/Vita short 2025.JPG', project: 'OMEN', type: 'video' },
+  { image: '/Images/Archive/Video/Short film incubator 2026 interview.mp4', poster: '/Images/Archive/Video/Thumbnails/Short film incubator 2026 interview.mp4.jpg', project: 'A VISA PHOTO', type: 'video' },
+  { image: '/Images/Archive/Video/Short Shorts Interview.mp4', poster: '/Images/Archive/Video/Thumbnails/Short Shorts Interview.mp4.png', project: 'OMEN', type: 'video' },
+  { image: '/Images/Archive/Video/Vita short 2025 interview.MP4', poster: '/Images/Archive/Video/Thumbnails/Vita short 2025 interview.MP4.png', project: 'OMEN', type: 'video' },
 ]
 
 const landingArchiveSlides = archive.slice(-5)
 
 const practiceImages = [
-  '/Images/Practice/47684617_2788984664475613_8154136939218337792_n.jpg',
-  '/Images/Practice/Nha Ma 2.jpg',
-  '/Images/Practice/Nha Ma.jpg',
-  '/Images/Practice/Nhà Nghỉ.jpeg',
-  '/Images/Practice/SGIFF 2018.jpg',
+  '/Images/Practice/A karaoke.jpeg',
+  '/Images/Practice/Breakfast in hotel.jpg',
+  '/Images/Practice/Food court in Singapore.jpg',
+  '/Images/Practice/Ghost house 1.jpg',
+  '/Images/Practice/Ghost house 2.jpg',
+  '/Images/Practice/Highway.jpg',
+  '/Images/Practice/Kingdom of Distric 5.jpg',
+  '/Images/Practice/Noon at Truong Trinh.jpg',
+  '/Images/Practice/Pho in Nguyen Cu Trinh .jpg',
   '/Images/Practice/Vang lua 2.jpg',
   '/Images/Practice/Vang lua.jpg',
-  '/Images/Practice/Vang lưa 3.jpg',
-  '/Images/Practice/Đường phố.jpg',
+  '/Images/Practice/Vang lưa 3.jpg',
 ]
+
+function getImageFileName(image) {
+  return image.slice(image.lastIndexOf('/') + 1)
+}
 
 function Navigation({ activeSection = 'about', aboutPhase = 'top' }) {
   const { pathname } = useLocation()
@@ -252,6 +261,13 @@ function ArchiveGallery({ items = archive, compact = false, onSelect }) {
           >
             <span className="archive-thumb-wrap">
               <img className="archive-thumb" src={item.poster || item.image} alt="" />
+              {item.type === 'video' && (
+                <span className="archive-play-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 5.5v13l10-6.5z" />
+                  </svg>
+                </span>
+              )}
               <span className="archive-item-labels" aria-hidden="true">
                 <span>{item.project}</span>
                 {item.type === 'video' && <span>VIDEO</span>}
@@ -385,23 +401,26 @@ function PracticeCrossfade({ images, slot }) {
   }, [images.length, slot])
 
   return (
-    <div className="practice-crossfade">
-      {previousIndex !== activeIndex && (
+    <figure className="practice-card">
+      <div className="practice-crossfade">
+        {previousIndex !== activeIndex && (
+          <img
+            key={`practice-out-${previousIndex}-${slot}`}
+            className="practice-crossfade-image practice-crossfade-outgoing"
+            src={images[previousIndex]}
+            alt=""
+            aria-hidden="true"
+          />
+        )}
         <img
-          key={`practice-out-${previousIndex}-${slot}`}
-          className="practice-crossfade-image practice-crossfade-outgoing"
-          src={images[previousIndex]}
-          alt=""
-          aria-hidden="true"
+          key={`practice-in-${activeIndex}-${slot}`}
+          className="practice-crossfade-image practice-crossfade-active"
+          src={images[activeIndex]}
+          alt={getImageFileName(images[activeIndex])}
         />
-      )}
-      <img
-        key={`practice-in-${activeIndex}-${slot}`}
-        className="practice-crossfade-image practice-crossfade-active"
-        src={images[activeIndex]}
-        alt={`Practice ${slot + 1}`}
-      />
-    </div>
+      </div>
+      <figcaption className="practice-image-name">{getImageFileName(images[activeIndex])}</figcaption>
+    </figure>
   )
 }
 
@@ -441,6 +460,13 @@ function ArchiveCarousel({ images, onOpen }) {
         >
           <span className="archive-thumb-wrap">
             <img src={item.poster || item.image} alt="" />
+            {item.type === 'video' && (
+              <span className="archive-play-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5.5v13l10-6.5z" />
+                </svg>
+              </span>
+            )}
             <span className="archive-item-labels" aria-hidden="true">
               <span>{item.project}</span>
               {item.type === 'video' && <span>VIDEO</span>}
@@ -582,8 +608,11 @@ function PracticePage() {
       <section className="page-section">
         <h2>Practice</h2>
         <div className="practice-grid page-practice-grid">
-          {practiceImages.map((image, index) => (
-            <img key={image} src={image} alt={`Practice ${index + 1}`} />
+          {practiceImages.map((image) => (
+            <figure className="practice-card" key={image}>
+              <img src={image} alt={getImageFileName(image)} />
+              <figcaption className="practice-image-name">{getImageFileName(image)}</figcaption>
+            </figure>
           ))}
         </div>
       </section>
@@ -638,6 +667,11 @@ function App() {
   const [activeSection, setActiveSection] = useState('about')
   const [aboutPhase, setAboutPhase] = useState('top')
   const isDetailPage = location.pathname.startsWith('/films/') || ['/stories', '/practice', '/archive'].includes(location.pathname)
+
+  useEffect(() => {
+    if (location.hash) return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [location.pathname, location.hash])
 
   useEffect(() => {
     setVideoMuted(false)
@@ -786,6 +820,7 @@ function App() {
                   controls
                   playsInline
                   preload="metadata"
+                  poster={selectedArchiveImage.poster}
                   onVolumeChange={() => setVideoMuted(videoRef.current?.muted ?? false)}
                 >
                 <source src={selectedArchiveImage.image} type="video/mp4" />

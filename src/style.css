@@ -908,6 +908,26 @@ border-top: 1px solid #d7d7d2;
   border: 0;
   transition: transform 350ms ease, opacity 350ms ease;
 }
+.archive-play-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.48);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.archive-play-indicator svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
 .archive-item-labels {
   position: absolute;
   inset: auto 0 0;
@@ -1107,6 +1127,16 @@ border-top: 1px solid #d7d7d2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   align-items: start;
+}
+.practice-card {
+  min-width: 0;
+  margin: 0;
+}
+.practice-image-name {
+  margin-top: 6px;
+  color: #656157;
+  font: 400 10px/1.5 "Noto Sans Mono", monospace;
+  overflow-wrap: anywhere;
 }
 .practice-grid img {
   display: block;
