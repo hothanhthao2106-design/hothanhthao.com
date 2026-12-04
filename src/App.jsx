@@ -148,8 +148,16 @@ function getImageFileName(image) {
 }
 
 function EnglishJump({ targetId }) {
-  const scrollToEnglish = () => {
-    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const scrollToEnglish = (event) => {
+    const target = document.getElementById(targetId)
+    const scrollContainer = event.currentTarget.closest('.intro-content, .film-description-bilingual, .film-detail-description')
+    if (!target || !scrollContainer) return
+
+    const targetTop = target.getBoundingClientRect().top
+      - scrollContainer.getBoundingClientRect().top
+      + scrollContainer.scrollTop
+    const maxScroll = scrollContainer.scrollHeight - scrollContainer.clientHeight
+    scrollContainer.scrollTo({ top: Math.min(targetTop, maxScroll), behavior: 'instant' })
   }
 
   return (
