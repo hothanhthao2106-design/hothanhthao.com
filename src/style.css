@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Baskervville:wght@400;500;700&family=Epilogue:wght@400;500;600;700&family=Noto+Serif:wght@400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap');
 
 :root {
-  font-family: "Baskervville", "Noto Serif", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   color: #111111;
   background: #f7f7f5;
   line-height: 1.45;
@@ -46,7 +46,9 @@ h1, h2, h3, h4, h5, h6 {
   color: #F3F0E9;
   padding: 30px 4vw;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.34) 64%, rgba(0,0,0,.68) 100%),
+    linear-gradient(135deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.26) 18%, transparent 42%),
+    linear-gradient(45deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.28) 20%, transparent 48%),
+    linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.26) 64%, rgba(0,0,0,.52) 100%),
     url("/Images/Omen/Omen.png") center / cover;
 }
 
@@ -65,7 +67,9 @@ h1, h2, h3, h4, h5, h6 {
   inset: -12px;
   content: "";
   background:
-    linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.34) 64%, rgba(0,0,0,.68) 100%),
+    linear-gradient(135deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.26) 18%, transparent 42%),
+    linear-gradient(45deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.28) 20%, transparent 48%),
+    linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.26) 64%, rgba(0,0,0,.52) 100%),
     url("/Images/Omen/Omen.png") center / cover;
   transform: scale(1.02);
   transition: filter 700ms ease, transform 700ms ease;
@@ -104,7 +108,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: flex-start;
   justify-content: center;
   text-align: left;
-  font: 600 24px "Epilogue", "Helvetica Neue", Arial, sans-serif;
+  font: 600 26px "Epilogue", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.04em;
 }
 
@@ -132,7 +136,8 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 14px;
   font-weight: 400;
   font-style: normal;
-  letter-spacing: 0.14em;
+  line-height: 1.35;
+  letter-spacing: 0.18em;
 }
 .hero:not(.hero-detail) .hero-name em {
   color: #F3F0E9;
@@ -263,14 +268,14 @@ nav a.active::after {
 }
 .tagline {
   margin: 0 0 12px;
-  font: 500 clamp(30px, 3.2vw, 48px) / 1.02 "Epilogue", "Helvetica Neue", Arial, sans-serif;
+  font: 500 clamp(28px, 2.9vw, 44px) / 1.02 "Epilogue", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.02em;
   color: #F3F0E9;
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.82);
 }
 .hero-quote small {
-  font: 400 9px "Noto Sans Mono", monospace;
-  letter-spacing: .16em;
+  font: 400 9px/1.5 "Noto Sans Mono", monospace;
+  letter-spacing: .18em;
   text-transform: uppercase;
   color: #F3F0E9;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82);
@@ -385,20 +390,27 @@ transition: color 420ms ease;
   margin-top: 10px;
 }
 .scroll-note {
-  display: block;
-  margin: 0 0 12px;
+  display: table;
+  margin: 12px 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #777773;
-  font: 400 9px "Noto Sans Mono", monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.58;
+  font: 400 8px/1.4 "Noto Sans Mono", monospace;
+  letter-spacing: 0.12em;
+  opacity: 0.68;
+  cursor: pointer;
+  transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
 }
-.intro-content > .scroll-note {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding: 2px 0 8px;
-  background: #f7f7f5;
+.scroll-note:hover,
+.scroll-note:focus-visible {
+  color: #cf2428;
+  opacity: 1;
+  transform: translateY(2px);
+}
+.scroll-note:focus-visible {
+  outline: 1px solid #cf2428;
+  outline-offset: 3px;
 }
 .film-description-bilingual {
   max-height: 190px;
@@ -425,12 +437,12 @@ transition: color 420ms ease;
 .film-description-en,
 .film-detail-copy .film-description-en {
   color: #85857e;
-  font-size: 0.88em;
+  font-size: 0.92em;
   font-weight: 400;
   font-style: normal;
   line-height: 1.7;
   letter-spacing: 0.01em;
-  opacity: 0.72;
+  opacity: 0.8;
 }
 
 .films {
@@ -452,7 +464,7 @@ transition: color 420ms ease;
 }
 .film-row {
   display: grid;
-  grid-template-columns: 22% 1.65fr 21%;
+  grid-template-columns: 30% 1.5fr 21%;
   gap: clamp(28px, 3vw, 46px);
   min-height: 285px;
   padding: 26px 0 16px;
@@ -461,7 +473,6 @@ transition: color 420ms ease;
 .film-row:first-child { padding-top: 24px; }
 
 .film-featured {
-  grid-template-columns: 22% 1.65fr 21%;
   padding-top: 28px;
   padding-bottom: 28px;
   border-top: 1px solid #dedbd5;
@@ -470,17 +481,15 @@ transition: color 420ms ease;
 .film-featured .film-copy {
   align-self: center;
 }
-.film-featured .film-copy h2 {
+.film-copy h2 {
+  margin-bottom: 16px;
   font-family: "Epilogue", "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(34px, 3.6vw, 58px);
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
-.film-featured .film-copy p {
-  max-width: 340px;
-  font-size: 13px;
-}
+.film-title-line { display: block; }
 .film-featured .film-number {
   color: #cf2428;
   font-weight: 700;
@@ -518,7 +527,7 @@ transition: color 420ms ease;
 
 .film-copy {
   position: relative;
-  padding-right: 30px;
+  padding-right: 18px;
 }
 .film-number {
   display: block;
@@ -527,14 +536,6 @@ transition: color 420ms ease;
   font: 500 10px "Noto Sans Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-.film-copy h2 {
-  margin-bottom: 16px;
-  font-family: "Epilogue", "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(34px, 3.6vw, 58px);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
 }
 .film-copy h2 a {
   color: inherit;
@@ -548,9 +549,9 @@ transition: color 420ms ease;
   display: block;
   margin-bottom: 14px;
   color: #cf2428;
-  font: 500 10.5px "Noto Sans Mono", monospace;
-  line-height: 1.55;
-  letter-spacing: 0.08em;
+  font: 500 11px "Noto Sans Mono", monospace;
+  line-height: 1.65;
+  letter-spacing: 0.075em;
   text-transform: uppercase;
 }
 .film-copy,
@@ -561,8 +562,8 @@ transition: color 420ms ease;
 .film-copy p {
   max-width: 310px;
   color: #242424;
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.7;
 }
 .film-row > img {
   width: 100%;
@@ -681,18 +682,18 @@ transition: color 420ms ease;
 .film-image-caption {
   position: absolute;
   z-index: 4;
-  left: 12px;
+  right: 12px;
   bottom: 12px;
   max-width: calc(100% - 24px);
-  padding: 7px 9px 6px;
+  padding: 5px 7px 4px;
   color: #ffffff;
   background: rgba(0, 0, 0, 0.58);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 2px;
-  font: 500 12px "Noto Sans Mono", monospace;
-  letter-spacing: 0.12em;
+  font: 500 10px "Noto Sans Mono", monospace;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
   opacity: 1;
@@ -777,16 +778,13 @@ transition: color 420ms ease;
   margin-top: 18px;
 }
 
-.film-row:not(.film-featured) .film-copy h2 {
- font-size: clamp(34px, 3.6vw, 58px);
-}
 .film-awards {
   align-self: center;
   margin: 0;
   padding: 0 8px;
   color: #34322e;
   font-family: "Noto Sans Mono", monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.65;
@@ -848,7 +846,7 @@ border-top: 1px solid #d7d7d2;
   padding: 7px 0;
   border-bottom: 1px solid #d9d4c8;
   color: #242320;
-  font-family: "Baskervville", "Noto Serif", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 13.5px;
   line-height: 1.6;
   transition: color 300ms ease, opacity 300ms ease;
@@ -1420,7 +1418,7 @@ footer .footer-instagram:hover {
     height: 100svh;
     min-height: 100svh;
   }
-  .hero-name { top: 76px; font-size: 23px; }
+  .hero-name { top: 76px; font-size: 24px; }
   nav {
     top: 132px;
     left: auto;
@@ -1428,8 +1426,8 @@ footer .footer-instagram:hover {
     transform: none;
     align-items: center;
     gap: 6px;
-    width: 78px;
-    max-width: 78px;
+    width: min(112px, calc(100vw - 24px));
+    max-width: min(112px, calc(100vw - 24px));
     padding: 0;
     border-radius: 0;
     overflow: visible;
@@ -1440,7 +1438,8 @@ footer .footer-instagram:hover {
   nav a {
     width: 100%;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   #about, #films, #stories, #practice, #archive, #donate {
     scroll-margin-top: 24px;
@@ -1470,18 +1469,18 @@ footer .footer-instagram:hover {
   .intro-content .bio-block-en [lang="en"] { font-size: 0.95em; }
   .film-description-en,
   .film-detail-copy .film-description-en {
-    font-size: 0.88em;
+    font-size: 0.92em;
   }
   .film-description-bilingual,
   .film-detail-description {
     max-height: 180px;
   }
   .film-image-caption {
-    left: 8px;
+    right: 8px;
     bottom: 8px;
     max-width: calc(100% - 16px);
     padding: 6px 7px 5px;
-    font-size: 10.5px;
+    font-size: 9.5px;
   }
 
   .film-row {

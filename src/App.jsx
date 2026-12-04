@@ -6,6 +6,7 @@ const films = [
     number: '01',
     slug: 'mot-tam-hinh-thi-thuc',
     title: 'Một tấm hình thị thực',
+    titleLines: ['Một tấm hình', 'thị thực'],
     englishTitle: 'A Visa Photo',
     details: 'In Development · Short · Drama',
     description: 'Một người phụ nữ nông thôn cùng hai đứa con đến thành phố để chụp lại ảnh visa. Cô cố gắng kiểm soát diện mạo của mình, trong khi thế giới xung quanh dần hé lộ sự mong manh của quyền lực và sự chắc chắn.',
@@ -146,6 +147,18 @@ function getImageFileName(image) {
   return image.slice(image.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '').trim()
 }
 
+function EnglishJump({ targetId }) {
+  const scrollToEnglish = () => {
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  return (
+    <button type="button" className="scroll-note" onClick={scrollToEnglish}>
+      English ↓
+    </button>
+  )
+}
+
 function Navigation({ activeSection = 'about', aboutPhase = 'top' }) {
   const { pathname } = useLocation()
   const isCover = (pathname === '/' && activeSection === 'about')
@@ -220,9 +233,9 @@ function FilmDetailPage() {
             <h2>{film.title}</h2>
             <strong>{film.details}</strong>
             <div className="film-detail-description">
-              <small className="scroll-note">Scroll for English</small>
+              <EnglishJump targetId={`${film.slug}-english`} />
               <p lang="vi">{film.description}</p>
-              {film.descriptionEn ? <p className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
+              {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
             </div>
 
             {film.awards ? (
@@ -302,7 +315,7 @@ function IntroSection({ coverMode = false }) {
       </div>
 
       <div className="intro-content">
-        <small className="scroll-note" aria-label="Cuộn để đọc tiếng Anh">Scroll for English</small>
+        <EnglishJump targetId="about-english" />
         <div className="bio-block">
           <p lang="vi">
             Sinh tại Hà Nội, Việt Nam, Hồ Thanh Thảo lấy cảm hứng làm phim từ đời sống thường nhật của con người miền Bắc Việt Nam. Cô quan tâm đến những cảm xúc và suy nghĩ thường không được nói thành lời — những hiện diện tinh tế nhưng dai dẳng trong cuộc sống hằng ngày. Các tác phẩm của cô thường khai thác những khoảnh khắc thỏa hiệp, nơi bản năng bị kìm nén và sự ngây thơ dần phai nhạt.
@@ -311,7 +324,7 @@ function IntroSection({ coverMode = false }) {
             Thảo tốt nghiệp Học viện Ngân hàng nhưng bắt đầu tự học làm phim và tích lũy kinh nghiệm thực tế từ khi còn là sinh viên đại học. Sau khi tốt nghiệp, cô chuyển hướng sự nghiệp để theo đuổi làm phim độc lập. Trong suốt quá trình này, cô thường tự viết kịch bản, đồng thời chủ động tìm kiếm nguồn vốn và tập hợp ê-kíp để hiện thực hóa các dự án. Bên cạnh công việc đạo diễn, cô cũng đảm nhận nhiều vai trò khác nhau trong cả phim truyện và các dự án phim tài liệu thương mại.
           </p>
         </div>
-        <div className="bio-block bio-block-en">
+        <div id="about-english" className="bio-block bio-block-en">
           <p lang="en">
             Born in Hanoi, Vietnam, Hồ Thanh Thảo draws inspiration for her films from the everyday lives of people in Northern Vietnam. She is interested in emotions and thoughts that often go unspoken — subtle yet persistent presences in daily life. Her work often explores moments of compromise, where instincts are suppressed and innocence gradually fades.
           </p>
@@ -539,12 +552,18 @@ function HomePage({ onOpenArchiveImage }) {
             <article className={`film-row ${index === 0 ? 'film-featured' : ''}`} key={film.number}>
               <div className="film-copy">
                 <span className="film-number">{film.number}</span>
-                <h2><Link to={`/films/${film.slug}`}>{film.title}</Link></h2>
+                <h2>
+                  <Link to={`/films/${film.slug}`} aria-label={film.title}>
+                    {film.titleLines
+                      ? film.titleLines.map((line) => <span className="film-title-line" key={line}>{line}</span>)
+                      : film.title}
+                  </Link>
+                </h2>
                 <strong>{film.details}</strong>
                 <div className="film-description-bilingual">
-                  <small className="scroll-note">Scroll for English</small>
+                  <EnglishJump targetId={`${film.slug}-english`} />
                   <p lang="vi">{film.description}</p>
-                  {film.descriptionEn ? <p className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
+                  {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
                 </div>
               </div>
 
@@ -615,9 +634,9 @@ function FilmsPage() {
                 <h3>{film.title}</h3>
                 <strong>{film.details}</strong>
                 <div className="film-description-bilingual">
-                  <small className="scroll-note">Scroll for English</small>
+                  <EnglishJump targetId={`${film.slug}-english`} />
                   <p lang="vi">{film.description}</p>
-                  {film.descriptionEn ? <p className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
+                  {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
                 </div>
               </div>
             </article>
