@@ -119,10 +119,10 @@ const archive = [
 const landingArchiveSlides = [
   '/Images/Archive/Images/OMEN/SSFF 2026 press.JPG',
   '/Images/Archive/Images/A VISA PHOTO/Short Film Incubator 2026.jpg',
-  '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05677.jpg',
+  '/Images/Archive/Images/And Action Asia 2.jpg',
   '/Images/Archive/Images/EPHEMERA/Ephemera Editing .jpeg',
   '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT post.jpg',
-  '/Images/Archive/Images/OMEN/SSFF 2026 Ceremony.jpg',
+  '/Images/Archive/Images/OMEN/OMEN bts.jpeg',
   '/Images/Archive/Images/OMEN/Vita short 2025.JPG',
   '/Images/Archive/Video/Short film incubator 2026 interview.mp4',
 ].map((image) => archive.find((item) => item.image === image))
