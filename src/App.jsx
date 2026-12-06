@@ -199,14 +199,6 @@ function SiteHeader({ isDetailPage = false, isAboutPage = false, aboutPhase = 't
         <Link to="/">hồ thanh thảo</Link>
         <em>filmmaker</em>
       </div>
-
-
-      {!isDetailPage && (
-        <div className="hero-quote">
-          <p className="tagline">What is true,<br />echoes.</p>
-          <small>STILL FROM ĐIỀM BÁO (OMEN), 2025</small>
-        </div>
-      )}
     </header>
   )
 }
@@ -349,30 +341,33 @@ function SupportSection() {
   return (
     <section className="support" id="donate">
       <div className="support-intro">
-        <h2>Đồng hành cùng tôi</h2>
+        <h2>Can’t do this alone.</h2>
         <p>
-          Ngân sách của tôi có hạn nhưng bạn có thể cải thiện điều đó.
+          Ngân sách của tôi có hạn, nhưng bạn có thể cải thiện điều đó.
         </p>
         <p className="support-description-en" lang="en">
           I'm on a budget, but you can change that.
         </p>
       </div>
 
-      <div className="payment payment-qr">
-        <img src="/Images/VCB.JPG" alt="QR Vietcombank" className="qr-image" />
-      </div>
+      <div className="support-details">
+        <div className="payment support-donate">
+          <strong>Donate</strong>
+          <div className="support-donate-details">
+            <img src="/Images/VCB.JPG" alt="QR Vietcombank" className="qr-image" />
+            <div className="support-account">
+              <p>HO THANH THAO</p>
+              <p>0011004290779</p>
+              <p>Vietcombank</p>
+              <p>BFTVVNVX</p>
+            </div>
+          </div>
+        </div>
 
-      <div className="payment">
-        <strong>Donate here</strong>
-        <p>Chủ tài khoản: HO THANH THAO</p>
-        <p>Số tài khoản: 0011004290779</p>
-        <p>Ngân hàng: Vietcombank</p>
-        <p>SWIFT: BFTVVNVX</p>
-      </div>
-
-      <div className="payment">
-        <strong>Contact</strong>
-        <p>Email: hothanhthao2106@gmail.com</p>
+        <div className="payment support-contact">
+          <strong>Contact</strong>
+          <a href="mailto:hothanhthao2106@gmail.com">hothanhthao2106@gmail.com</a>
+        </div>
       </div>
     </section>
   )
@@ -613,7 +608,6 @@ function HomePage({ onOpenArchiveImage }) {
           </div>
         </section>
 
-        <SupportSection />
       </main>
     </>
   )
@@ -623,7 +617,6 @@ function AboutPage({ coverMode }) {
   return (
     <main className="about-page">
       <IntroSection coverMode={coverMode} />
-      <SupportSection />
     </main>
   )
 }
@@ -877,6 +870,23 @@ function App() {
         <Route path="/support" element={<SupportPage />} />
       </Routes>
 
+      {location.pathname !== '/support' && (
+        <div className="site-footer">
+          <SupportSection />
+          <footer className="site-footer-bottom">
+            <span>© 2026 Hồ Thanh Thảo</span>
+            <a
+              className="footer-instagram"
+              href="https://www.instagram.com/thaoho2106/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Instagram ↗
+            </a>
+          </footer>
+        </div>
+      )}
+
       {selectedArchiveImage && (
         <div className="archive-lightbox" onClick={closeArchiveImage} role="dialog" aria-modal="true" aria-label={`${selectedArchiveImage.project} ${selectedArchiveImage.type}`}>
           <div className="archive-lightbox-panel" onClick={(event) => event.stopPropagation()}>
@@ -954,17 +964,6 @@ function App() {
         </div>
       )}
 
-      <footer>
-        <span>© 2026 Hồ Thanh Thảo</span>
-        <a
-          className="footer-instagram"
-          href="https://www.instagram.com/thaoho2106/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Instagram ↗
-        </a>
-      </footer>
     </>
   )
 }
