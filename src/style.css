@@ -37,15 +37,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 10;
   min-height: 520px;
   height: clamp(520px, 43vw, 710px);
   max-height: 710px;
   color: #F3F0E9;
   padding: 30px 4vw;
-  background: #1d1d1b;
+  background:
+    linear-gradient(135deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.26) 18%, transparent 42%),
+    linear-gradient(45deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.28) 20%, transparent 48%),
+    linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.26) 64%, rgba(0,0,0,.52) 100%),
+    url("/Images/Omen/Omen.png") center / cover;
 }
 
 .hero-about {
@@ -62,7 +65,11 @@ h1, h2, h3, h4, h5, h6 {
   z-index: -1;
   inset: -12px;
   content: "";
-  background: #1d1d1b;
+  background:
+    linear-gradient(135deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.26) 18%, transparent 42%),
+    linear-gradient(45deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.28) 20%, transparent 48%),
+    linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.26) 64%, rgba(0,0,0,.52) 100%),
+    url("/Images/Omen/Omen.png") center / cover;
   transform: scale(1.02);
   transition: filter 700ms ease, transform 700ms ease;
 }

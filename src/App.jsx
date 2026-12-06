@@ -199,6 +199,13 @@ function SiteHeader({ isDetailPage = false, isAboutPage = false, aboutPhase = 't
         <Link to="/">hồ thanh thảo</Link>
         <em>filmmaker</em>
       </div>
+
+      {!isDetailPage && (
+        <div className="hero-quote">
+          <p className="tagline">What is true,<br />echoes.</p>
+          <small>STILL FROM ĐIỀM BÁO (OMEN), 2025</small>
+        </div>
+      )}
     </header>
   )
 }
