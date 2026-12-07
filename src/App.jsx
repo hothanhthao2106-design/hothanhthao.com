@@ -1,5 +1,6 @@
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
+import { innArticle } from './writings'
 
 const films = [
   {
@@ -54,11 +55,12 @@ const films = [
 ]
 
 const stories = [
-  ['Làm phim với rất ít tiền', '2026'],
-  ['Điều còn sót lại sau mỗi bộ phim', '2025'],
-  ['Vì sao tôi quay nhiều cảnh đêm', '2024'],
-  ['Một ngày ở Jogja', '2024'],
-  ['Những bộ phim đã nuôi tôi', '2023'],
+  {
+    title: 'Nhà nghỉ ủ rũ',
+    titleEn: 'The Listless Guesthouse',
+    year: '2026',
+    href: '/writing/nha-nghi-u-ru',
+  },
 ]
 
 const archive = [
@@ -161,7 +163,11 @@ function EnglishJump({ targetId }) {
   const scrollToEnglish = (event) => {
     const target = document.getElementById(targetId)
     const scrollContainer = event.currentTarget.closest('.intro-content, .film-description-bilingual, .film-detail-description')
-    if (!target || !scrollContainer) return
+    if (!target) return
+    if (!scrollContainer) {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' })
+      return
+    }
 
     const targetTop = target.getBoundingClientRect().top
       - scrollContainer.getBoundingClientRect().top
@@ -606,12 +612,15 @@ function HomePage({ onOpenArchiveImage }) {
         <section className="three-columns">
           <div id="stories">
             <h2>Miscellaneous</h2>
-            {stories.map(([title, year]) => (
-              <Link className="text-link" to="/stories" key={title}>
-                <span>{title}</span><small>{year}</small>
+            {stories.map((story) => (
+              <Link className="text-link" to={story.href} key={story.title}>
+                <span className="story-title-bilingual">
+                  <span>{story.title}</span>
+                  <span lang="en">{story.titleEn}</span>
+                </span>
+                <small>{story.year}</small>
               </Link>
             ))}
-            <Link className="more" to="/stories">Xem tất cả →</Link>
           </div>
 
           <div id="practice">
@@ -671,14 +680,49 @@ function StoriesPage() {
       <section className="page-section">
         <h2>Miscellaneous</h2>
         <div className="story-list page-story-list">
-          {stories.map(([title, year]) => (
-            <Link className="text-link story-page-item" to="/" key={title}>
-              <span>{title}</span>
-              <small>{year}</small>
+          {stories.map((story) => (
+            <Link className="text-link story-page-item" to={story.href} key={story.title}>
+              <span className="story-title-bilingual">
+                <span>{story.title}</span>
+                <span lang="en">{story.titleEn}</span>
+              </span>
+              <small>{story.year}</small>
             </Link>
           ))}
         </div>
       </section>
+    </main>
+  )
+}
+
+function WritingPage() {
+  return (
+    <main className="page-shell writing-page-shell">
+      <article className="writing-article">
+        <Link className="back-link writing-back-link" to="/#stories">← Miscellaneous</Link>
+        <p className="writing-year">2026 · TẢN VĂN</p>
+        <div className="writing-title">
+          <h1>{innArticle.title}</h1>
+          <h2 lang="en">{innArticle.titleEn}</h2>
+        </div>
+        <EnglishJump targetId="inn-article-english" />
+        <div className="writing-article-body" lang="vi">
+          {innArticle.paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+        <div id="inn-article-english" className="writing-article-body writing-article-body-en" lang="en">
+          {innArticle.paragraphsEn.map((paragraph, index) => (
+            <p key={index}>
+              {index === innArticle.paragraphsEn.length - 1 ? (
+                <>
+                  As they got ready to leave, the TV switched to a music program, opening with the familiar bolero <em>Lệ đá</em> (<em>Stone Tears</em>); she liked the male singer’s falsetto timbre. He hated it—what on earth did that song have to do with the two of them? Women were contradictory from start to finish. She left the door open so the music could still be heard from the doorway out to the reception desk. The singing drifted down the corridor, floating through the cracks of the listless guesthouse. Climbing onto a sun-baked bicycle saddle that felt like it was sizzling, she hummed the lyrics under her breath. Even riding along the road, squinting hard against the glare, she still felt the melody rising within her.
+                </>
+              ) : paragraph}
+            </p>
+          ))}
+        </div>
+      </article>
     </main>
   )
 }
@@ -757,7 +801,7 @@ function App() {
   const videoRef = useRef(null)
   const [activeSection, setActiveSection] = useState('about')
   const [aboutPhase, setAboutPhase] = useState('top')
-  const isDetailPage = location.pathname.startsWith('/films/') || ['/stories', '/practice', '/archive'].includes(location.pathname)
+  const isDetailPage = location.pathname.startsWith('/films/') || ['/stories', '/practice', '/archive', '/writing/nha-nghi-u-ru'].includes(location.pathname)
 
   const openArchiveImage = (item, items = null) => {
     setSelectedArchiveImage(item)
@@ -842,7 +886,7 @@ function App() {
       setActiveSection('archive')
       return
     }
-    if (location.pathname === '/stories') {
+    if (location.pathname === '/stories' || location.pathname.startsWith('/writing/')) {
       setActiveSection('stories')
       return
     }
@@ -882,6 +926,7 @@ function App() {
         <Route path="/about" element={<AboutPage coverMode={aboutPhase !== 'support'} />} />
         <Route path="/films/:filmSlug" element={<FilmDetailPage />} />
         <Route path="/stories" element={<StoriesPage />} />
+        <Route path="/writing/nha-nghi-u-ru" element={<WritingPage />} />
         <Route path="/practice" element={<PracticePage onOpenPracticeImage={openArchiveImage} />} />
         <Route path="/archive" element={<ArchivePage onOpenArchiveImage={openArchiveImage} />} />
         <Route path="/support" element={<SupportPage />} />

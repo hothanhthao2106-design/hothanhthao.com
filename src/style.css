@@ -607,6 +607,58 @@ transition: color 420ms ease;
   border-top: 1px solid #d7d7d2;
   padding: 32px 4vw 48px;
 }
+.writing-page-shell {
+  padding-right: clamp(150px, 12vw, 170px);
+}
+.writing-article {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.writing-back-link {
+  margin-bottom: 48px;
+  color: #656565;
+}
+.writing-year {
+  margin-bottom: 14px;
+  color: #77736d;
+  font: 400 10px/1.5 "Noto Sans Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.writing-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-bottom: 44px;
+}
+.writing-title h1,
+.writing-title h2 {
+  margin: 0;
+  line-height: 1.12;
+}
+.writing-title h1 {
+  color: #1d1d1b;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -0.045em;
+}
+.writing-title h2 {
+  color: #77736d;
+  font-size: clamp(18px, 2.4vw, 27px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.writing-article-body {
+  color: #292825;
+  font: 400 16px/1.95 "Lora", Georgia, serif;
+}
+.writing-article-body p {
+  margin: 0 0 1.55em;
+}
+.writing-article-body p:first-child::first-letter {
+  color: #cf2428;
+}
 .media-page-shell {
   padding-right: clamp(150px, 12vw, 170px);
 }
@@ -841,6 +893,7 @@ border-top: 1px solid #d7d7d2;
 .text-link {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 12px;
   padding: 7px 0;
   border-bottom: 1px solid #d9d4c8;
@@ -851,6 +904,17 @@ border-top: 1px solid #d7d7d2;
   transition: color 300ms ease, opacity 300ms ease;
 }
 .text-link:hover, .more:hover { color: #cf2428; }
+.story-title-bilingual {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.story-title-bilingual [lang="en"] {
+  color: #77736d;
+  font-size: 0.9em;
+  font-style: italic;
+}
 .text-link small {
  color: #656565;
  font: 400 10px "Noto Sans Mono", monospace;
@@ -1020,6 +1084,19 @@ border-top: 1px solid #d7d7d2;
 }
 .carousel-more:hover {
   color: #cf2428;
+}
+.writing-article-body-en {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #d9d4c8;
+  color: #65625d;
+}
+.writing-article-body-en p:first-child::first-letter {
+  color: inherit;
+}
+.writing-article-body-en strong {
+  color: #292825;
+  font-weight: 600;
 }
 .carousel-more:focus-visible {
   outline: 1px solid #cf2428;
@@ -1563,6 +1640,7 @@ border-top: 1px solid #d7d7d2;
   .stories-page {
     padding-right: 96px;
   }
+  .writing-page-shell { padding-right: 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
