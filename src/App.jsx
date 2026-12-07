@@ -58,7 +58,7 @@ const stories = [
   {
     title: 'Nhà nghỉ ủ rũ',
     titleEn: 'The Listless Guesthouse',
-    year: '2026',
+    year: '2024',
     href: '/writing/nha-nghi-u-ru',
   },
 ]
@@ -700,7 +700,7 @@ function WritingPage() {
     <main className="page-shell writing-page-shell">
       <article className="writing-article">
         <Link className="back-link writing-back-link" to="/#stories">← Miscellaneous</Link>
-        <p className="writing-year">2026 · TẢN VĂN</p>
+        <p className="writing-year" lang="vi">{innArticle.date} · TẢN VĂN</p>
         <div className="writing-title">
           <h1>{innArticle.title}</h1>
           <h2 lang="en">{innArticle.titleEn}</h2>
@@ -712,6 +712,7 @@ function WritingPage() {
           ))}
         </div>
         <div id="inn-article-english" className="writing-article-body writing-article-body-en" lang="en">
+          <p className="writing-year">{innArticle.dateEn} · ESSAY</p>
           {innArticle.paragraphsEn.map((paragraph, index) => (
             <p key={index}>
               {index === innArticle.paragraphsEn.length - 1 ? (

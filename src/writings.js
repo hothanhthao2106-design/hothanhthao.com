@@ -1,6 +1,8 @@
 export const innArticle = {
   title: 'NHÀ NGHỈ Ủ RŨ',
   titleEn: 'THE LISTLESS GUESTHOUSE',
+  date: 'Ngày 5 tháng 5 năm 2024',
+  dateEn: 'May 5, 2024',
   paragraphs: [
     'Chưa từng có cái nóng dữ tới vậy, gió vuốt ve liên tục nhưng không làm người ta nguội đi. Trong cái nắng hun, loài người uể oải, lưng dính vào võng đong đưa cho hết mùa hạn. Thứ làm đôi mắt mỏi mệt hơn cả có lẽ là bộ dạng của những nhà nghỉ cũ kĩ dọc quốc lộ.',
     'Như bị giáng xuống một lời nguyền, vẻ tồi tàn của nhà nghỉ sẽ bị khoá chặt như vậy mãi mãi, không cần và cũng không đáng để cải tạo. Chỉ là một nơi để đám người hôi hám hú hí trong buổi trưa nắng thì cần gì tới đẹp đẽ hay mới mẻ. Họ cũng chỉ nán lại không quá một giờ đồng hồ, không kịp rò qua chỗ nào khác ngoài cơ thể bệ rạc của nhau.',
