@@ -100,8 +100,6 @@ const archive = [
   { image: '/Images/Archive/Images/OMEN/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06426.jpg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06432.jpg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/JAFF20-D8-@ASHRAFALKHAWARIZMI-RAP06435.jpg', project: 'OMEN', type: 'image' },
-  { image: '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05810.jpg', project: 'OMEN', type: 'image' },
-  { image: '/Images/Archive/Images/OMEN/JAFF20-D7-@ASHRAFALKHAWARIZMI-RAP05811.jpg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/OMEN BISFF selection.jpg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/OMEN bts.jpeg', project: 'OMEN', type: 'image' },
   { image: '/Images/Archive/Images/OMEN/Omen bts 3.jpg', project: 'OMEN', type: 'image' },
