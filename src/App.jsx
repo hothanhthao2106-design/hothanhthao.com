@@ -74,6 +74,7 @@ const archive = [
   { image: '/Images/Archive/Images/EPHEMERA/Ephemera_bts_1.jpg', project: 'EPHEMERA', type: 'image' },
   { image: '/Images/Archive/Images/EPHEMERA/Ephemera_bts_2.jpg', project: 'EPHEMERA', type: 'image' },
   { image: '/Images/Archive/Images/EPHEMERA/Ephemera_bts_3.jpg', project: 'EPHEMERA', type: 'image' },
+  { image: '/Images/Archive/Images/EPHEMERA/Ephemera_poster.jpg', project: 'EPHEMERA', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/Canh Dieu Vang 2020.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 2.jpeg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
   { image: '/Images/Archive/Images/HIGHWAY HAPPY MONEY/DCT bts 3.jpg', project: 'HIGHWAY HAPPY MONEY', type: 'image' },
@@ -281,7 +282,11 @@ function FilmDetailPage() {
 
 function ArchiveGallery({ items = archive, compact = false, onSelect }) {
   const [filter, setFilter] = useState('All')
-  const filteredItems = items.filter((item) => filter === 'All' || item.type === filter.toLowerCase().replace(/s$/, ''))
+  const [unavailableImages, setUnavailableImages] = useState(() => new Set())
+  const filteredItems = items.filter((item) => (
+    (filter === 'All' || item.type === filter.toLowerCase().replace(/s$/, ''))
+    && !unavailableImages.has(item.poster || item.image)
+  ))
 
   return (
     <>
@@ -310,7 +315,15 @@ function ArchiveGallery({ items = archive, compact = false, onSelect }) {
             aria-label={`Xem ${item.type === 'video' ? 'video' : 'ảnh'} ${item.project}`}
           >
             <span className="archive-thumb-wrap">
-              <img className="archive-thumb" src={item.poster || item.image} alt="" />
+              <img
+                className="archive-thumb"
+                src={item.poster || item.image}
+                alt=""
+                onError={() => {
+                  const image = item.poster || item.image
+                  setUnavailableImages((previous) => new Set(previous).add(image))
+                }}
+              />
               {item.type === 'video' && (
                 <span className="archive-play-indicator" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
