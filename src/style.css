@@ -286,6 +286,12 @@ main {
  background: #f7f7f5;
  color: #242321;
  padding-right: clamp(150px, 12vw, 170px);
+ animation: routePageReveal 420ms ease-out both;
+}
+
+@keyframes routePageReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .about-page {
@@ -1527,8 +1533,22 @@ border-top: 1px solid #d7d7d2;
   color: #cf2428;
 }
 
+@media (max-width: 1024px) {
+  .hero.hero-detail {
+    height: auto;
+    min-height: 84px;
+    max-height: none;
+    padding: 16px 4vw;
+  }
+  .page-shell { padding-top: 18px; }
+}
+
 @media (max-width: 760px) {
   .hero { height: 650px; min-height: 650px; }
+  .hero.hero-detail {
+    min-height: 76px;
+    padding: 14px 4vw;
+  }
   .hero.hero-about {
     height: 100vh;
     height: 100svh;
