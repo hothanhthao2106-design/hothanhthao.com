@@ -190,11 +190,30 @@ function EnglishJump({ targetId }) {
 
 function Navigation({ activeSection = 'about', aboutPhase = 'top' }) {
   const { pathname } = useLocation()
+  const [isFooterVisible, setIsFooterVisible] = useState(false)
   const isCover = (pathname === '/' && activeSection === 'about')
     || (pathname === '/about' && aboutPhase !== 'support')
 
+  useEffect(() => {
+    const footer = document.querySelector('.site-footer')
+    if (!footer) {
+      setIsFooterVisible(false)
+      return
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsFooterVisible(entry.isIntersecting)
+    })
+    observer.observe(footer)
+
+    return () => observer.disconnect()
+  }, [pathname])
+
   return (
-    <nav aria-label="Main navigation" className={isCover ? 'nav-on-cover' : 'nav-on-paper'}>
+    <nav
+      aria-label="Main navigation"
+      className={isCover || isFooterVisible ? 'nav-on-cover' : 'nav-on-paper'}
+    >
       <Link to="/" className="nav-home" aria-label="Trang chủ" title="Trang chủ">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-7h-5v7h-6z" />
