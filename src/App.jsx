@@ -183,7 +183,7 @@ function EnglishJump({ targetId }) {
 
   return (
     <button type="button" className="scroll-note" onClick={scrollToEnglish}>
-      Read in English ↓
+      English below ↓
     </button>
   )
 }

@@ -369,9 +369,8 @@ transition: color 420ms ease;
  color: #F3F0E9;
 }
 .intro-section.about-cover-content .scroll-note {
- color: #F3F0E9;
- border-color: rgba(243, 240, 233, 0.65);
- background: rgba(243, 240, 233, 0.12);
+ --english-note-dim: rgba(243, 240, 233, 0.8);
+ --english-note-bright: #ffffff;
 }
 .intro-section.about-cover-content .english-version-label {
  color: #F3F0E9;
@@ -399,30 +398,37 @@ transition: color 420ms ease;
   margin-top: 10px;
 }
 .scroll-note {
-  display: inline-flex;
-  align-items: center;
-  margin: 12px 0 14px;
-  padding: 6px 9px;
-  border: 1px solid #c9c4b9;
-  border-radius: 2px;
-  background: #eeece7;
-  color: #34322e;
-  font: 500 11px/1.4 "Noto Sans", Arial, sans-serif;
-  letter-spacing: 0.02em;
+  --english-note-dim: #777773;
+  --english-note-bright: #cf2428;
+  display: table;
+  margin: 12px 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--english-note-dim);
+  font: 500 11px/1.4 "Noto Sans Mono", monospace;
+  letter-spacing: 0.08em;
   opacity: 1;
   cursor: pointer;
-  transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
+  animation: english-note-blink 1.4s ease-in-out infinite;
+  transition: color 180ms ease, transform 180ms ease;
 }
 .scroll-note:hover,
 .scroll-note:focus-visible {
-  color: #a51d20;
-  border-color: #a51d20;
-  background: #f5f2ec;
+  animation: none;
+  color: var(--english-note-bright);
   transform: translateY(2px);
 }
 .scroll-note:focus-visible {
-  outline: 1px solid #cf2428;
+  outline: 1px solid var(--english-note-bright);
   outline-offset: 3px;
+}
+@keyframes english-note-blink {
+  0%, 100% { color: var(--english-note-dim); }
+  50% { color: var(--english-note-bright); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-note { animation: none; }
 }
 .film-description-bilingual {
   max-height: 190px;
