@@ -183,9 +183,13 @@ function EnglishJump({ targetId }) {
 
   return (
     <button type="button" className="scroll-note" onClick={scrollToEnglish}>
-      English ↓
+      Read in English ↓
     </button>
   )
+}
+
+function EnglishVersionLabel() {
+  return <span className="english-version-label">English version</span>
 }
 
 function Navigation({ activeSection = 'about', aboutPhase = 'top' }) {
@@ -282,7 +286,7 @@ function FilmDetailPage() {
             <div className="film-detail-description">
               <EnglishJump targetId={`${film.slug}-english`} />
               <p lang="vi">{film.description}</p>
-              {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
+              {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en"><EnglishVersionLabel />{film.descriptionEn}</p> : null}
             </div>
 
             {film.awards ? (
@@ -384,6 +388,7 @@ function IntroSection({ coverMode = false }) {
           </p>
         </div>
         <div id="about-english" className="bio-block bio-block-en">
+          <EnglishVersionLabel />
           <p lang="en">
             Born in Hanoi, Vietnam, Hồ Thanh Thảo draws inspiration for her films from the everyday lives of people in Northern Vietnam. She is interested in emotions and thoughts that often go unspoken — subtle yet persistent presences in daily life. Her work often explores moments of compromise, where instincts are suppressed and innocence gradually fades.
           </p>
@@ -404,6 +409,7 @@ function SupportSection() {
         <p>
           Ngân sách của tôi có hạn, nhưng bạn có thể cải thiện điều đó.
         </p>
+        <EnglishVersionLabel />
         <p className="support-description-en" lang="en">
           I'm on a budget, but you can change that.
         </p>
@@ -625,7 +631,7 @@ function HomePage({ onOpenArchiveImage }) {
                 <div className="film-description-bilingual">
                   <EnglishJump targetId={`${film.slug}-english`} />
                   <p lang="vi">{film.description}</p>
-                  {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
+                  {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en"><EnglishVersionLabel />{film.descriptionEn}</p> : null}
                 </div>
               </div>
 
@@ -699,7 +705,7 @@ function FilmsPage() {
                 <div className="film-description-bilingual">
                   <EnglishJump targetId={`${film.slug}-english`} />
                   <p lang="vi">{film.description}</p>
-                  {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en">{film.descriptionEn}</p> : null}
+                  {film.descriptionEn ? <p id={`${film.slug}-english`} className="film-description-en" lang="en"><EnglishVersionLabel />{film.descriptionEn}</p> : null}
                 </div>
               </div>
             </article>
@@ -748,6 +754,7 @@ function WritingPage() {
           ))}
         </div>
         <div id="inn-article-english" className="writing-article-body writing-article-body-en" lang="en">
+          <EnglishVersionLabel />
           <p className="writing-year">{innArticle.dateEn} · ESSAY</p>
           {innArticle.paragraphsEn.map((paragraph, index) => (
             <p key={index}>
