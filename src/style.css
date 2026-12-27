@@ -611,7 +611,7 @@ transition: color 420ms ease;
   background: #f7f7f5;
   color: #111111;
   border-top: 1px solid #d7d7d2;
-  padding: 32px 4vw 48px;
+  padding: 32px clamp(150px, 12vw, 170px) 48px 4vw;
 }
 .writing-page-shell {
   padding-right: clamp(150px, 12vw, 170px);
@@ -1655,12 +1655,13 @@ border-top: 1px solid #d7d7d2;
   .support-details { gap: 24px; }
   .qr-image { width: 140px; height: 140px; flex-basis: 140px; }
   .site-footer { margin-right: 0; }
-  main { padding-right: 96px; }
-  .media-page-shell { padding-right: 96px; }
+  main { padding-right: 132px; }
+  .page-shell,
+  .media-page-shell { padding-right: 132px; }
   .stories-page {
-    padding-right: 96px;
+    padding-right: 132px;
   }
-  .writing-page-shell { padding-right: 96px; }
+  .writing-page-shell { padding-right: 132px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
