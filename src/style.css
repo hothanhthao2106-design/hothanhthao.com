@@ -491,7 +491,7 @@ transition: color 420ms ease;
 .film-row {
   display: grid;
   grid-template-columns: 30% 1.5fr 21%;
-  gap: clamp(28px, 3vw, 46px);
+  gap: clamp(32px, 3.5vw, 50px);
   min-height: 285px;
   padding: 26px 0 16px;
   border-bottom: 1px solid #dedbd5;
@@ -867,6 +867,15 @@ transition: color 420ms ease;
   text-transform: uppercase;
   line-height: 1.65;
   white-space: pre-line;
+}
+.films .film-awards {
+  padding: 2px 0 2px 14px;
+  border-left: 1px solid #dedbd5;
+  color: #77736d;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.6;
 }
 .film-awards span {
   display: block;
@@ -1632,7 +1641,9 @@ border-top: 1px solid #d7d7d2;
   .film-detail-copy .film-description-en {
     font-size: max(1em, 14px);
   }
-  .film-description-bilingual,
+  .film-description-bilingual {
+    max-height: 210px;
+  }
   .film-detail-description {
     max-height: 180px;
   }
@@ -1648,9 +1659,19 @@ border-top: 1px solid #d7d7d2;
     display: block;
     padding: 32px 0 40px;
   }
-  .film-copy { min-height: 230px; }
+  .film-copy {
+    min-height: 0;
+    margin-bottom: 22px;
+    padding-right: 0;
+  }
+  .film-row .film-image-link { margin-bottom: 22px; }
   .film-row > img { min-height: 190px; margin: 18px 0; }
-  .film-awards { padding: 0; }
+  .films .film-awards {
+    margin-top: 0;
+    padding: 14px 0 0;
+    border-top: 1px solid #dedbd5;
+    border-left: 0;
+  }
 
   .three-columns { display: block; }
   .page-archive-list {
