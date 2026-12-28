@@ -33,7 +33,7 @@ const films = [
     slug: 'duong-cao-toc',
     title: 'Đường Cao Tốc',
     englishTitle: 'Highway – Happy Money',
-    details: '2020 · Short · Drama',
+    details: '2021 · Short · Drama',
     description: 'Sau nhiều tháng không được trả lương, một nhân viên tín dụng trẻ và thiếu kinh nghiệm buộc phải đánh một canh bạc đầy rủi ro để tìm kiếm khách hàng trong địa bàn do các băng nhóm cho vay nặng lãi kiểm soát.',
     descriptionEn: 'After months of going unpaid, a young and inexperienced loan officer is forced to take a risky gamble in search of clients within territory controlled by illegal lending gangs.',
     image: '/Images/Duong Cao Toc/DCT.png',
