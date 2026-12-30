@@ -155,7 +155,7 @@ const practiceImages = [
   '/Images/Practice/Kingdom of Distric 5.jpg',
   '/Images/Practice/Noon at Truong Chinh.jpg',
   '/Images/Practice/Pho in Nguyen Cu Trinh .jpg',
-  '/Images/Practice/Two Soldier Get Rest.jpg',
+  '/Images/Practice/Two Soldiers Get Rest.jpg',
   '/Images/Practice/Vang lua 2.jpg',
   '/Images/Practice/Vang lua.jpg',
   '/Images/Practice/Vang lua 3.jpg',
